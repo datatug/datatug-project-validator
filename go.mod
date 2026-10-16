@@ -1,16 +1,16 @@
 module github.com/datatug/datatug-project-validator
 
-go 1.26.0
+go 1.27.0
 
 toolchain go1.27.2
 
-require github.com/datatug/datatug-core v0.46.0
+require github.com/datatug/datatug-core v0.57.1
 
 require (
 	github.com/RoaringBitmap/roaring/v2 v2.29.0 // indirect
 	github.com/bits-and-blooms/bitset v1.24.6 // indirect
 	github.com/dal-go/dalgo v0.89.4 // indirect
-	github.com/dal-go/record v0.1.4 // indirect
+	github.com/dal-go/record v0.1.5 // indirect
 	github.com/gofrs/flock v0.13.1 // indirect
 	github.com/kr/text v0.2.0 // indirect
 	github.com/mschoch/smat v0.2.0 // indirect
