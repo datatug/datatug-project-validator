@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"io"
 	"os"
 
 	"github.com/datatug/datatug-core/pkg/datatug"
@@ -10,25 +11,38 @@ import (
 	"github.com/datatug/datatug-core/pkg/storage/filestore"
 )
 
-func main() {
-	projPath := os.Args[1]
-	_, err := fmt.Println("Project path:", projPath)
-	if err != nil {
-		_, _ = fmt.Fprintf(os.Stderr, "failed to print project path: %s\n", err)
-		os.Exit(1)
+var (
+	osExit                    = os.Exit
+	osStderr        io.Writer = os.Stderr
+	osStdout        io.Writer = os.Stdout
+	getArgs                   = func() []string { return os.Args }
+	getProjectStore           = func(projPath string) datatug.ProjectStore {
+		store, _ := filestore.NewSingleProjectStore(projPath, "")
+		return store.GetProjectStore(storage.SingleProjectID)
 	}
-	store, _ := filestore.NewSingleProjectStore(projPath, "")
+)
+
+func main() {
+	projPath := getArgs()[1]
+	_, err := fmt.Fprintln(osStdout, "Project path:", projPath)
+	if err != nil {
+		_, _ = fmt.Fprintf(osStderr, "failed to print project path: %s\n", err)
+		osExit(1)
+		return
+	}
 	ctx := context.Background()
-	projectStore := store.GetProjectStore(storage.SingleProjectID)
+	projectStore := getProjectStore(projPath)
 	var p *datatug.Project
 	p, err = projectStore.LoadProject(ctx)
 	if err != nil {
-		_, _ = fmt.Fprintf(os.Stderr, "failed to load project: %s\n", err)
-		os.Exit(1)
+		_, _ = fmt.Fprintf(osStderr, "failed to load project: %s\n", err)
+		osExit(1)
+		return
 	}
 	if err = p.Validate(); err != nil {
-		_, _ = fmt.Fprintf(os.Stderr, "failed to validate project: %s\n", err)
-		os.Exit(1)
+		_, _ = fmt.Fprintf(osStderr, "failed to validate project: %s\n", err)
+		osExit(1)
+		return
 	}
-	_, _ = fmt.Fprintln(os.Stderr, "DataTug project is valid")
+	_, _ = fmt.Fprintln(osStderr, "DataTug project is valid")
 }
