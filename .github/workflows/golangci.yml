@@ -25,11 +25,12 @@ jobs:
   strongo_workflow:
     permissions:
       contents: write
-    uses: strongo/cicd/.github/workflows/workflow.yml@v1.22.0 # 686765a7cb84ca84c3cef799f960c730663c182b
+    uses: strongo/cicd/.github/workflows/workflow.yml@main
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GOPRIVATE_GITHUB_APP_PRIVATE_KEY: ${{ secrets.SNEAT_RELEASER_PRIVATE_KEY }}
     with:
+      min_test_coverage_percent: 100
       GOPRIVATE: github.com/datatug/datatug-core
       goprivate_github_app_client_id: Iv23li26w131Kv6u3IdM
       goprivate_github_app_owner: datatug
