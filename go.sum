@@ -55,6 +55,8 @@ github.com/datatug/datatug-core v0.57.1 h1:Y14OffFJoJvdu4veqDwnRYUKSU7CIr/pvnVQq
 github.com/datatug/datatug-core v0.57.1/go.mod h1:gn4oHcoeZ3A04Uu+Q7Hw4rLs30I7kUZVJ8BZO2lTNHA=
 github.com/datatug/datatug-core v0.141.1 h1:lxAJ08jyxSyCpKEzCkBOU3vuWwOvTAo8UbkV4BQ4vxU=
 github.com/datatug/datatug-core v0.141.1/go.mod h1:TcloJ9Plm+Qsg9sUNl1UWNcaw6tkGGwG/jIQetf3wPI=
+github.com/datatug/datatug-core v0.143.0 h1:9R49oVmUBrcF8NwzODWQCR6KIw8jMdxdRUsRfuOHUUs=
+github.com/datatug/datatug-core v0.143.0/go.mod h1:TcloJ9Plm+Qsg9sUNl1UWNcaw6tkGGwG/jIQetf3wPI=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/gofrs/flock v0.13.1 h1:jjREztyBeSKBZYAC+mgc1laB+xsgy4kYMf3FbKF2UBo=
 github.com/gofrs/flock v0.13.1/go.mod h1:sf4BFiHwnvgxa25DlQoDqXQnwRMEOwqxRq37P6MzzmE=
