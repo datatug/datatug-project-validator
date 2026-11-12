@@ -2,9 +2,9 @@ module github.com/datatug/datatug-project-validator
 
 go 1.27.0
 
-toolchain go1.27.3
+toolchain go1.27.4
 
-require github.com/datatug/datatug-core v0.143.0
+require github.com/datatug/datatug-core v0.143.1
 
 require (
 	github.com/RoaringBitmap/roaring/v2 v2.30.0 // indirect
