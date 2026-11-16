@@ -4,7 +4,7 @@ go 1.27.0
 
 toolchain go1.27.4
 
-require github.com/datatug/datatug-core v0.144.0
+require github.com/datatug/datatug-core v0.144.4
 
 require (
 	github.com/RoaringBitmap/roaring/v2 v2.30.0 // indirect
